@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, noteUrl } from '../lib/research';
+interface Props { notes: CollectionEntry<'research'>[]; showCategory?: boolean; }
+const { notes, showCategory = true } = Astro.props;
+---
+<ul class="note-list">
+  {notes.map((note) => (
+    <li class="note-row">
+      <div class="note-date"><time datetime={note.data.date.toISOString()}>{formatDate(note.data.date)}</time></div>
+      <article class="note-summary">
+        <div class="note-labels">
+          {note.data.kind === 'example' && <span class="example-badge">排版示例</span>}
+          {showCategory && <span class="category-label">{note.data.category}</span>}
+        </div>
+        <h3><a href={noteUrl(note.id)}>{note.data.title}<span class="note-arrow" aria-hidden="true">↗</span></a></h3>
+        <p>{note.data.description}</p>
+        {note.data.tags.length > 0 && <ul class="tag-list" aria-label="文章标签">{note.data.tags.map((tag) => <li>#{tag}</li>)}</ul>}
+      </article>
+    </li>
+  ))}
+</ul>
