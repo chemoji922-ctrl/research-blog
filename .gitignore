@@ -1,0 +1,18 @@
+# Local drafts and private working material
+/drafts/
+/.local/
+
+# Generated files
+/node_modules/
+/dist/
+/.astro/
+
+# Local settings and secrets
+.DS_Store
+.env
+.env.*
+*.log
+
+# Private research source material
+/papers/
+*.pdf
